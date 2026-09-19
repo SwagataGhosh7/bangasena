@@ -1,0 +1,6 @@
+{
+  "name": "Banga Sena (বঙ্গ সেনা)",
+  "description": "West Bengal political technology platform featuring electoral analytics, 294 Vidhan Sabha & 42 Lok Sabha forecasting, real-time WebSocket chat, and WebRTC video conferencing.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
