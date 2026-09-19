@@ -76,8 +76,10 @@ export const translations = {
     typeMessage: "Type a message to the channel...",
     send: "Send",
     pinnedDispatch: "Important Party Directive",
-    connectedStatus: "Connected to Party Relay Server",
-    connectingStatus: "Reconnecting to Party Network...",
+    connectedStatus: "Connected via WebSocket",
+    connectingStatus: "Syncing with Server...",
+    httpFallbackStatus: "HTTP Real-Time Relay Active",
+    noApiKeyNeeded: "Live Chat uses direct WebSocket & server relay. No API key required.",
     
     // Video Call
     videoTitle: "Bengal Virtual Command & Campaign Video Room",
@@ -202,8 +204,10 @@ export const translations = {
     typeMessage: "চ্যানেলে আপনার বার্তা লিখুন...",
     send: "পাঠান",
     pinnedDispatch: "জরুরি সাংগঠনিক নির্দেশিকা",
-    connectedStatus: "দলীয় রিলে সার্ভারের সাথে সংযুক্ত",
-    connectingStatus: "দলীয় নেটওয়ার্কে পুনঃসংযোগ হচ্ছে...",
+    connectedStatus: "ওয়েবসকেটের মাধ্যমে সংযুক্ত",
+    connectingStatus: "সার্ভারে পুনঃসংযোগ হচ্ছে...",
+    httpFallbackStatus: "এইচটিটিপি রিয়েল-টাইম ব্যাকআপ সক্রিয়",
+    noApiKeyNeeded: "লাইভ চ্যাট সরাসরি ওয়েবসকেট ও সার্ভারে চলে। কোনো API Key-এর দরকার নেই।",
     
     // Video Call
     videoTitle: "বঙ্গ ভার্চুয়াল কমান্ড ও নির্বাচনী ভিডিও রুম",

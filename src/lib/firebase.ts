@@ -13,13 +13,13 @@ import {
 } from "firebase/auth";
 
 export const firebaseConfig = {
-  apiKey: "AIzaSyAk5y9xZATApte2V95bzQ4cCmKlhrZXmy8",
-  authDomain: "bangasena-f0eb3.firebaseapp.com",
-  projectId: "bangasena-f0eb3",
-  storageBucket: "bangasena-f0eb3.firebasestorage.app",
-  messagingSenderId: "1067356779281",
-  appId: "1:1067356779281:web:e1fd4ff2b6d79acab212b0",
-  measurementId: "G-PX4KFJYCXC"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyAk5y9xZATApte2V95bzQ4cCmKlhrZXmy8",
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || "bangasena-f0eb3.firebaseapp.com",
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || "bangasena-f0eb3",
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || "bangasena-f0eb3.firebasestorage.app",
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "1067356779281",
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || "1:1067356779281:web:e1fd4ff2b6d79acab212b0",
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || "G-PX4KFJYCXC"
 };
 
 // Initialize Firebase safely (avoid re-initialization)

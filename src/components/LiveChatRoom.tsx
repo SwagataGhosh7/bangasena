@@ -37,6 +37,7 @@ export const LiveChatRoom: React.FC<LiveChatRoomProps> = () => {
   const [onlineUsers, setOnlineUsers] = useState<OnlineUser[]>([]);
   const [isConnected, setIsConnected] = useState(false);
   const [isConnecting, setIsConnecting] = useState(true);
+  const [isSending, setIsSending] = useState(false);
 
   const socketRef = useRef<WebSocket | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -50,6 +51,25 @@ export const LiveChatRoom: React.FC<LiveChatRoomProps> = () => {
     scrollToBottom();
   }, [messages]);
 
+  // Immediately load messages from HTTP API on channel change or initial load
+  useEffect(() => {
+    let isMounted = true;
+    fetch(`/api/chat/messages?channel=${encodeURIComponent(activeChannel)}`)
+      .then(res => res.json())
+      .then(data => {
+        if (isMounted && Array.isArray(data?.messages)) {
+          setMessages(data.messages);
+        }
+      })
+      .catch(err => {
+        console.warn('Initial messages fetch warning:', err);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [activeChannel]);
+
   // Connect to WebSocket server
   useEffect(() => {
     let ws: WebSocket;
@@ -60,54 +80,65 @@ export const LiveChatRoom: React.FC<LiveChatRoomProps> = () => {
       const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
       const wsUrl = `${protocol}//${window.location.host}/ws`;
 
-      ws = new WebSocket(wsUrl);
-      socketRef.current = ws;
+      try {
+        ws = new WebSocket(wsUrl);
+        socketRef.current = ws;
 
-      ws.onopen = () => {
-        setIsConnected(true);
-        setIsConnecting(false);
+        ws.onopen = () => {
+          setIsConnected(true);
+          setIsConnecting(false);
 
-        // Announce user joining
-        ws.send(JSON.stringify({
-          type: 'join',
-          uid: user?.uid,
-          name: user?.fullName,
-          role: user?.role,
-          district: user?.district,
-          avatar: user?.profileImage,
-          channel: activeChannel
-        }));
-      };
+          // Announce user joining
+          ws.send(JSON.stringify({
+            type: 'join',
+            uid: user?.uid,
+            name: user?.fullName,
+            role: user?.role,
+            district: user?.district,
+            avatar: user?.profileImage,
+            channel: activeChannel
+          }));
+        };
 
-      ws.onmessage = (event) => {
-        try {
-          const data = JSON.parse(event.data);
+        ws.onmessage = (event) => {
+          try {
+            const data = JSON.parse(event.data);
 
-          if (data.type === 'history') {
-            setMessages(data.messages || []);
-          } else if (data.type === 'new_message') {
-            if (data.channel === activeChannel) {
-              setMessages(prev => [...prev, data.message]);
+            if (data.type === 'history') {
+              setMessages(data.messages || []);
+            } else if (data.type === 'new_message') {
+              if (data.channel === activeChannel) {
+                setMessages(prev => {
+                  if (prev.some(m => m.id === data.message.id)) return prev;
+                  return [...prev, data.message];
+                });
+              }
+            } else if (data.type === 'presence_update') {
+              setOnlineUsers(data.users || []);
             }
-          } else if (data.type === 'presence_update') {
-            setOnlineUsers(data.users || []);
+          } catch (err) {
+            console.error('Error parsing WebSocket message:', err);
           }
-        } catch (err) {
-          console.error('Error parsing WebSocket message:', err);
-        }
-      };
+        };
 
-      ws.onclose = () => {
+        ws.onclose = () => {
+          setIsConnected(false);
+          setIsConnecting(true);
+          // Attempt reconnect after 3 seconds
+          reconnectTimeout = setTimeout(connectWebSocket, 3000);
+        };
+
+        ws.onerror = (err) => {
+          console.warn('WebSocket connection attempt encountered error, fallback active:', err);
+          setIsConnected(false);
+          setIsConnecting(false);
+        };
+      } catch (err) {
+        console.warn('WebSocket constructor error, fallback active:', err);
         setIsConnected(false);
-        setIsConnecting(true);
-        // Attempt reconnect after 3 seconds
-        reconnectTimeout = setTimeout(connectWebSocket, 3000);
-      };
-
-      ws.onerror = (err) => {
-        console.warn('WebSocket encountered error:', err);
-        ws.close();
-      };
+        setIsConnecting(false);
+        reconnectTimeout = setTimeout(connectWebSocket, 4000);
+      }
     };
 
     connectWebSocket();
@@ -120,6 +151,24 @@ export const LiveChatRoom: React.FC<LiveChatRoomProps> = () => {
     };
   }, [user]);
 
+  // Background polling fallback when WebSocket is not connected
+  useEffect(() => {
+    if (isConnected) return;
+
+    const interval = setInterval(() => {
+      fetch(`/api/chat/messages?channel=${encodeURIComponent(activeChannel)}`)
+        .then(res => res.json())
+        .then(data => {
+          if (Array.isArray(data?.messages)) {
+            setMessages(data.messages);
+          }
+        })
+        .catch(() => {});
+    }, 3500);
+
+    return () => clearInterval(interval);
+  }, [isConnected, activeChannel]);
+
   // Switch channel handler
   const handleSelectChannel = (channelId: string) => {
     setActiveChannel(channelId);
@@ -131,10 +180,14 @@ export const LiveChatRoom: React.FC<LiveChatRoomProps> = () => {
     }
   };
 
-  // Send message handler
-  const handleSendMessage = (e?: React.FormEvent) => {
+  // Send message handler (Supports both WebSocket and HTTP REST fallback)
+  const handleSendMessage = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    if (!inputText.trim()) return;
+    if (!inputText.trim() || isSending) return;
+
+    const textToSend = inputText.trim();
+    setInputText('');
+    setIsSending(true);
 
     const payload = {
       type: 'message',
@@ -144,27 +197,44 @@ export const LiveChatRoom: React.FC<LiveChatRoomProps> = () => {
       senderRole: user?.role || 'Volunteer',
       senderDistrict: user?.district || 'Kolkata',
       senderAvatar: user?.profileImage,
-      text: inputText.trim()
+      text: textToSend
     };
 
     if (socketRef.current && socketRef.current.readyState === WebSocket.OPEN) {
       socketRef.current.send(JSON.stringify(payload));
-      setInputText('');
+      setIsSending(false);
     } else {
-      // Local optimistic fallback
-      const localMsg: ChatMessage = {
-        id: `local-${Date.now()}`,
-        channel: activeChannel,
-        senderUid: user?.uid || 'guest-cadre',
-        senderName: user?.fullName || 'Banga Sena Cadre',
-        senderRole: user?.role || 'Volunteer',
-        senderDistrict: user?.district || 'Kolkata',
-        senderAvatar: user?.profileImage,
-        text: inputText.trim(),
-        timestamp: Date.now()
-      };
-      setMessages(prev => [...prev, localMsg]);
-      setInputText('');
+      // Direct REST fallback to persist on the server and broadcast
+      try {
+        const res = await fetch('/api/chat/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data?.message) {
+          setMessages(prev => {
+            if (prev.some(m => m.id === data.message.id)) return prev;
+            return [...prev, data.message];
+          });
+        }
+      } catch (err) {
+        console.warn('HTTP fallback message dispatch failed, using local optimistic state:', err);
+        const localMsg: ChatMessage = {
+          id: `local-${Date.now()}`,
+          channel: activeChannel,
+          senderUid: user?.uid || 'guest-cadre',
+          senderName: user?.fullName || 'Banga Sena Cadre',
+          senderRole: user?.role || 'Volunteer',
+          senderDistrict: user?.district || 'Kolkata',
+          senderAvatar: user?.profileImage,
+          text: textToSend,
+          timestamp: Date.now()
+        };
+        setMessages(prev => [...prev, localMsg]);
+      } finally {
+        setIsSending(false);
+      }
     }
   };
 
@@ -198,15 +268,20 @@ export const LiveChatRoom: React.FC<LiveChatRoomProps> = () => {
           </p>
         </div>
 
-        {/* Relay Status Indicator */}
-        <div className="flex items-center gap-2">
+        {/* Relay Status Indicator & Diagnostic info */}
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5 text-[11px] text-slate-400 bg-slate-950/70 border border-slate-800 px-3 py-1 rounded-full">
+            <ShieldCheck className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+            <span>{t('noApiKeyNeeded')}</span>
+          </div>
+
           <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${
             isConnected
               ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
               : 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
           }`}>
-            <span className={`w-2 h-2 rounded-full ${isConnected ? 'bg-emerald-400' : 'bg-amber-400'}`}></span>
-            <span>{isConnected ? t('connectedStatus') : t('connectingStatus')}</span>
+            <span className={`w-2 h-2 rounded-full ${isConnected ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`}></span>
+            <span>{isConnected ? t('connectedStatus') : t('httpFallbackStatus')}</span>
           </span>
         </div>
       </div>

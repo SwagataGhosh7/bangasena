@@ -35,17 +35,101 @@ const PORT = 3000;
 const app = express();
 app.use(express.json());
 
-// Real in-memory chat store for live user dispatches
+// Real in-memory chat store for live user dispatches with pre-seeded orientation messages
 const chatMessages: Record<string, ChatMessageServer[]> = {
-  'general-discussions': [],
-  'district-coordination': [],
-  'youth-wing': [],
-  'electoral-strategy': []
+  'general-discussions': [
+    {
+      id: 'seed-gen-1',
+      channel: 'general-discussions',
+      senderUid: 'state-hq',
+      senderName: 'Banga Sena State HQ (রাজ্য সদর দপ্তর)',
+      senderRole: 'Party Lead',
+      senderDistrict: 'Kolkata',
+      text: 'স্বাগতম বঙ্গ সেনা ক্যাডারদের! জয় বঙ্গ মাতা। লাইভ চ্যাট রুম ও বিধানসভা সমন্বয় সক্রিয়। Welcome to the Banga Sena real-time coordination network.',
+      timestamp: Date.now() - 3600000,
+      pinned: true
+    },
+    {
+      id: 'seed-gen-2',
+      channel: 'general-discussions',
+      senderUid: 'coord-barasat',
+      senderName: 'Subhasish Roy',
+      senderRole: 'Volunteer',
+      senderDistrict: 'North 24 Parganas',
+      text: 'উত্তর ২৪ পরগনার ব্যারাকপুর ও বারাসতে নতুন বুথ লেভেল কমিটি প্রস্তুত। Grassroots volunteers are actively mobilized.',
+      timestamp: Date.now() - 1800000
+    }
+  ],
+  'district-coordination': [
+    {
+      id: 'seed-dist-1',
+      channel: 'district-coordination',
+      senderUid: 'dist-howrah',
+      senderName: 'Ananya Banerjee',
+      senderRole: 'Party Lead',
+      senderDistrict: 'Howrah',
+      text: 'হাওড়া ও হুগলি জেলার ১৬টি কেন্দ্রে নির্বাচনী তথ্য পর্যালোচনা ও কর্মী বৈঠক সমাপ্ত হয়েছে। District committees operational.',
+      timestamp: Date.now() - 2400000,
+      pinned: true
+    }
+  ],
+  'youth-wing': [
+    {
+      id: 'seed-youth-1',
+      channel: 'youth-wing',
+      senderUid: 'youth-lead',
+      senderName: 'Debraj Sen',
+      senderRole: 'Volunteer',
+      senderDistrict: 'Kolkata',
+      text: 'ছাত্র-যুবদের ডিজিটাল ক্যাম্পেইন ও ভোটার আউটরিচ টিম তৈরি। Campus volunteer network actively expanding.',
+      timestamp: Date.now() - 1200000
+    }
+  ],
+  'electoral-strategy': [
+    {
+      id: 'seed-strat-1',
+      channel: 'electoral-strategy',
+      senderUid: 'war-room',
+      senderName: 'Strategic Analysis Desk (রণকৌশল সেল)',
+      senderRole: 'Candidate',
+      senderDistrict: 'South 24 Parganas',
+      text: 'সুইং আসন ও ভোটিং প্রবণতা Seat Explorer এবং ড্যাশবোর্ডে লাইভ আপডেট করা আছে। Verify constituency forecasts.',
+      timestamp: Date.now() - 600000,
+      pinned: true
+    }
+  ]
 };
+
+// Global connected clients registry for WebSocket broadcasting
+const clients = new Map<WebSocket, ConnectedClient>();
+
+function broadcastToChannel(channel: string, message: ChatMessageServer) {
+  const broadcastData = JSON.stringify({
+    type: 'new_message',
+    channel,
+    message
+  });
+
+  for (const [ws, c] of clients) {
+    if (ws.readyState === WebSocket.OPEN && c.channel === channel) {
+      try {
+        ws.send(broadcastData);
+      } catch (e) {
+        console.warn('Error sending WebSocket broadcast:', e);
+      }
+    }
+  }
+}
 
 // --- API Endpoints ---
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', organization: 'Banga Sena', slogan: 'জয় বঙ্গ মাতা', timestamp: Date.now() });
+  res.json({ 
+    status: 'ok', 
+    organization: 'Banga Sena', 
+    slogan: 'জয় বঙ্গ মাতা', 
+    connectedClients: clients.size,
+    timestamp: Date.now() 
+  });
 });
 
 app.get('/api/elections/summary', (req, res) => {
@@ -65,8 +149,46 @@ app.get('/api/chat/messages', (req, res) => {
   const channel = (req.query.channel as string) || 'general-discussions';
   res.json({
     channel,
-    messages: chatMessages[channel] || []
+    messages: chatMessages[channel] || [],
+    onlineCount: clients.size
   });
+});
+
+// REST fallback for sending chat messages (works even if WebSockets are blocked or delayed)
+app.post('/api/chat/messages', (req, res) => {
+  try {
+    const { channel = 'general-discussions', text, senderUid, senderName, senderRole, senderDistrict, senderAvatar } = req.body || {};
+    if (!text || typeof text !== 'string' || !text.trim()) {
+      return res.status(400).json({ error: 'Message text is required' });
+    }
+
+    const newMsg: ChatMessageServer = {
+      id: `msg-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+      channel,
+      senderUid: senderUid || 'cadre-http',
+      senderName: senderName || 'Banga Sena Cadre',
+      senderRole: senderRole || 'Volunteer',
+      senderDistrict: senderDistrict || 'Kolkata',
+      senderAvatar,
+      text: text.trim(),
+      timestamp: Date.now()
+    };
+
+    if (!chatMessages[channel]) {
+      chatMessages[channel] = [];
+    }
+    chatMessages[channel].push(newMsg);
+    if (chatMessages[channel].length > 100) {
+      chatMessages[channel].shift();
+    }
+
+    // Broadcast in real-time to active WebSocket clients on this channel
+    broadcastToChannel(channel, newMsg);
+
+    res.json({ success: true, message: newMsg });
+  } catch (err: any) {
+    res.status(500).json({ error: err?.message || 'Failed to dispatch message' });
+  }
 });
 
 async function startServer() {
@@ -74,7 +196,6 @@ async function startServer() {
 
   // Attach WebSocket Server
   const wss = new WebSocketServer({ server, path: '/ws' });
-  const clients = new Map<WebSocket, ConnectedClient>();
 
   function broadcastPresence() {
     const onlineUsers = Array.from(clients.values()).map(c => ({
@@ -168,18 +289,8 @@ async function startServer() {
             chatMessages[channel].shift();
           }
 
-          const broadcastData = JSON.stringify({
-            type: 'new_message',
-            channel,
-            message: newMsg
-          });
-
-          // Broadcast to all clients in the same channel or all connected
-          for (const [otherWs, c] of clients) {
-            if (otherWs.readyState === WebSocket.OPEN && c.channel === channel) {
-              otherWs.send(broadcastData);
-            }
-          }
+          // Broadcast to all clients in the same channel
+          broadcastToChannel(channel, newMsg);
         }
 
         // WebRTC Signaling relay (offers, answers, ice-candidates)
