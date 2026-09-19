@@ -79,6 +79,9 @@ export const translations = {
     connectedStatus: "Connected via WebSocket",
     connectingStatus: "Syncing with Server...",
     httpFallbackStatus: "HTTP Real-Time Relay Active",
+    firestoreConnectedStatus: "Cloud Real-Time Sync (Firestore)",
+    firestoreSetupAlert: "To sync messages across different devices & accounts in real time on Vercel, Cloud Firestore needs to be created in your Firebase Console.",
+    openFirebaseConsole: "Open Firebase Console",
     noApiKeyNeeded: "Live Chat uses direct WebSocket & server relay. No API key required.",
     
     // Video Call
@@ -207,6 +210,9 @@ export const translations = {
     connectedStatus: "ওয়েবসকেটের মাধ্যমে সংযুক্ত",
     connectingStatus: "সার্ভারে পুনঃসংযোগ হচ্ছে...",
     httpFallbackStatus: "এইচটিটিপি রিয়েল-টাইম ব্যাকআপ সক্রিয়",
+    firestoreConnectedStatus: "ক্লাউড রিয়েল-টাইম সিঙ্ক (ফায়ারস্টোর)",
+    firestoreSetupAlert: "ভার্সেলে রিয়েল-টাইমে সব ডিভাইস ও অ্যাকাউন্টে চ্যাট সিঙ্ক করতে ফায়ারবেস কনসোলে ক্লাউড ফায়ারস্টোর ডেটাবেস অন করুন।",
+    openFirebaseConsole: "ফায়ারবেস কনসোল খুলুন",
     noApiKeyNeeded: "লাইভ চ্যাট সরাসরি ওয়েবসকেট ও সার্ভারে চলে। কোনো API Key-এর দরকার নেই।",
     
     // Video Call

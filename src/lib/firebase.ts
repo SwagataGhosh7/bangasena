@@ -11,6 +11,7 @@ import {
   User as FirebaseUser,
   updateProfile as updateFirebaseUserProfile
 } from "firebase/auth";
+import { getFirestore } from "firebase/firestore";
 
 export const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyAk5y9xZATApte2V95bzQ4cCmKlhrZXmy8",
@@ -26,6 +27,7 @@ export const firebaseConfig = {
 export const firebaseApp = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 
 export const auth = getAuth(firebaseApp);
+export const db = getFirestore(firebaseApp);
 export const googleProvider = new GoogleAuthProvider();
 
 export {

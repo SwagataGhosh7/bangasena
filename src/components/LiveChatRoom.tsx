@@ -3,6 +3,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { BangaSenaLogo } from './BangaSenaLogo';
 import { ChatMessage, OnlineUser } from '../types';
+import { subscribeToLiveChat, sendLiveChatMessage, SyncEngine } from '../lib/firestoreChat';
 import { 
   Send, 
   Hash, 
@@ -13,7 +14,9 @@ import {
   ShieldCheck, 
   MessageSquare,
   Clock,
-  MapPin
+  MapPin,
+  ExternalLink,
+  AlertTriangle
 } from 'lucide-react';
 
 interface LiveChatRoomProps {
@@ -38,6 +41,9 @@ export const LiveChatRoom: React.FC<LiveChatRoomProps> = () => {
   const [isConnected, setIsConnected] = useState(false);
   const [isConnecting, setIsConnecting] = useState(true);
   const [isSending, setIsSending] = useState(false);
+  const [syncEngine, setSyncEngine] = useState<SyncEngine>('websocket');
+  const [firestoreError, setFirestoreError] = useState<string | null>(null);
+  const [isFirestoreActive, setIsFirestoreActive] = useState(false);
 
   const socketRef = useRef<WebSocket | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -51,26 +57,51 @@ export const LiveChatRoom: React.FC<LiveChatRoomProps> = () => {
     scrollToBottom();
   }, [messages]);
 
-  // Immediately load messages from HTTP API on channel change or initial load
+  // Subscribe to real-time Cloud Firestore channel synchronization
   useEffect(() => {
-    let isMounted = true;
+    const unsubscribeFirestore = subscribeToLiveChat(
+      activeChannel,
+      (firestoreMsgs) => {
+        if (firestoreMsgs.length > 0) {
+          setMessages(firestoreMsgs);
+        }
+      },
+      (status) => {
+        setSyncEngine(status.engine);
+        if (status.engine === 'firestore') {
+          setIsFirestoreActive(true);
+          setIsConnected(true);
+          setIsConnecting(false);
+          setFirestoreError(null);
+        } else {
+          setIsFirestoreActive(false);
+          if (status.firestoreError) {
+            setFirestoreError(status.firestoreError);
+          }
+        }
+      }
+    );
+
+    // Also fetch initial seed/cached messages from HTTP API in parallel
     fetch(`/api/chat/messages?channel=${encodeURIComponent(activeChannel)}`)
       .then(res => res.json())
       .then(data => {
-        if (isMounted && Array.isArray(data?.messages)) {
-          setMessages(data.messages);
+        if (Array.isArray(data?.messages) && data.messages.length > 0) {
+          setMessages(prev => {
+            // Keep existing messages if already loaded from Firestore
+            if (prev.length > 0) return prev;
+            return data.messages;
+          });
         }
       })
-      .catch(err => {
-        console.warn('Initial messages fetch warning:', err);
-      });
+      .catch(() => {});
 
     return () => {
-      isMounted = false;
+      unsubscribeFirestore();
     };
   }, [activeChannel]);
 
-  // Connect to WebSocket server
+  // Connect to WebSocket server for local / container runtime
   useEffect(() => {
     let ws: WebSocket;
     let reconnectTimeout: any;
@@ -180,7 +211,7 @@ export const LiveChatRoom: React.FC<LiveChatRoomProps> = () => {
     }
   };
 
-  // Send message handler (Supports both WebSocket and HTTP REST fallback)
+  // Send message handler (Supports Cloud Firestore, WebSocket, and HTTP REST fallback)
   const handleSendMessage = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (!inputText.trim() || isSending) return;
@@ -190,7 +221,6 @@ export const LiveChatRoom: React.FC<LiveChatRoomProps> = () => {
     setIsSending(true);
 
     const payload = {
-      type: 'message',
       channel: activeChannel,
       senderUid: user?.uid || 'guest-cadre',
       senderName: user?.fullName || 'Banga Sena Cadre',
@@ -200,26 +230,36 @@ export const LiveChatRoom: React.FC<LiveChatRoomProps> = () => {
       text: textToSend
     };
 
-    if (socketRef.current && socketRef.current.readyState === WebSocket.OPEN) {
-      socketRef.current.send(JSON.stringify(payload));
-      setIsSending(false);
-    } else {
-      // Direct REST fallback to persist on the server and broadcast
-      try {
-        const res = await fetch('/api/chat/messages', {
+    try {
+      // 1. If Cloud Firestore is active, dispatch for instant multi-user synchronization
+      if (isFirestoreActive) {
+        await sendLiveChatMessage(activeChannel, payload);
+      }
+
+      // 2. If WebSocket is connected, broadcast to socket clients
+      if (socketRef.current && socketRef.current.readyState === WebSocket.OPEN) {
+        socketRef.current.send(JSON.stringify({ type: 'message', ...payload }));
+      } else {
+        // 3. Dispatch to HTTP endpoint fallback
+        fetch('/api/chat/messages', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        if (data?.message) {
-          setMessages(prev => {
-            if (prev.some(m => m.id === data.message.id)) return prev;
-            return [...prev, data.message];
-          });
-        }
-      } catch (err) {
-        console.warn('HTTP fallback message dispatch failed, using local optimistic state:', err);
+          body: JSON.stringify({ type: 'message', ...payload })
+        })
+          .then(res => res.json())
+          .then(data => {
+            if (data?.message && !isFirestoreActive) {
+              setMessages(prev => {
+                if (prev.some(m => m.id === data.message.id)) return prev;
+                return [...prev, data.message];
+              });
+            }
+          })
+          .catch(() => {});
+      }
+
+      // If neither Firestore nor WebSocket is confirmed active, add local optimistic message
+      if (!isFirestoreActive && (!socketRef.current || socketRef.current.readyState !== WebSocket.OPEN)) {
         const localMsg: ChatMessage = {
           id: `local-${Date.now()}`,
           channel: activeChannel,
@@ -232,9 +272,11 @@ export const LiveChatRoom: React.FC<LiveChatRoomProps> = () => {
           timestamp: Date.now()
         };
         setMessages(prev => [...prev, localMsg]);
-      } finally {
-        setIsSending(false);
       }
+    } catch (err) {
+      console.warn('Message send error:', err);
+    } finally {
+      setIsSending(false);
     }
   };
 
@@ -258,7 +300,7 @@ export const LiveChatRoom: React.FC<LiveChatRoomProps> = () => {
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <Radio className={`w-4 h-4 ${isConnected ? 'text-emerald-400 animate-pulse' : 'text-amber-400'}`} />
+            <Radio className={`w-4 h-4 ${isFirestoreActive || isConnected ? 'text-emerald-400 animate-pulse' : 'text-amber-400'}`} />
             <h2 className="text-xl font-bold text-white">
               {t('liveChatTitle')}
             </h2>
@@ -276,12 +318,20 @@ export const LiveChatRoom: React.FC<LiveChatRoomProps> = () => {
           </div>
 
           <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${
-            isConnected
+            isFirestoreActive
+              ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+              : isConnected
               ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
               : 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
           }`}>
-            <span className={`w-2 h-2 rounded-full ${isConnected ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`}></span>
-            <span>{isConnected ? t('connectedStatus') : t('httpFallbackStatus')}</span>
+            <span className={`w-2 h-2 rounded-full ${isFirestoreActive || isConnected ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`}></span>
+            <span>
+              {isFirestoreActive 
+                ? t('firestoreConnectedStatus') 
+                : isConnected 
+                ? t('connectedStatus') 
+                : t('httpFallbackStatus')}
+            </span>
           </span>
         </div>
       </div>
@@ -382,6 +432,32 @@ export const LiveChatRoom: React.FC<LiveChatRoomProps> = () => {
 
           {/* Messages Stream */}
           <div className="flex-1 p-5 overflow-y-auto space-y-4">
+            {/* Optional Cloud Sync Setup Guidance if Firestore is not yet enabled */}
+            {firestoreError === 'permission-denied' && !isFirestoreActive && (
+              <div className="bg-amber-950/40 border border-amber-500/40 rounded-xl p-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-amber-200">
+                <div className="flex items-start gap-2.5">
+                  <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-amber-300">
+                      {t('firestoreSetupAlert')}
+                    </p>
+                    <p className="text-[11px] text-amber-300/80 mt-0.5">
+                      Firebase Project: <span className="font-mono font-bold text-white">bangasena-f0eb3</span>
+                    </p>
+                  </div>
+                </div>
+                <a
+                  href="https://console.firebase.google.com/project/bangasena-f0eb3/firestore"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3 py-1.5 rounded-lg text-xs transition-colors flex items-center gap-1.5 shrink-0 shadow-sm"
+                >
+                  <span>{t('openFirebaseConsole')}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            )}
+
             {messages.length === 0 ? (
               <div className="h-64 flex flex-col items-center justify-center text-center p-6 my-auto">
                 <BangaSenaLogo size={56} />
