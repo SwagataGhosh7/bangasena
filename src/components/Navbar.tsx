@@ -7,7 +7,6 @@ import {
   MapPin, 
   MessageSquare, 
   Video, 
-  Database, 
   User, 
   ShieldCheck, 
   Languages, 
@@ -55,7 +54,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     { id: 'seats', label: t('navSeats'), icon: MapPin },
     { id: 'chat', label: t('navChat'), icon: MessageSquare, badge: unreadCount > 0 ? unreadCount : undefined },
     { id: 'video', label: t('navVideo'), icon: Video },
-    { id: 'schemas', label: t('navSchemas'), icon: Database },
   ];
 
   return (

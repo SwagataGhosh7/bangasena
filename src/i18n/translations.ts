@@ -9,10 +9,9 @@ export const translations = {
     // Navigation
     navDashboard: "Electoral Analytics",
     navSeats: "Constituency Explorer",
-    navChat: "Live War Room",
+    navChat: "Live Chat",
     navVideo: "Video Conference",
     navProfile: "Cadre Profile",
-    navSchemas: "Database Architecture",
     
     // Roles
     roleCitizen: "Citizen",
@@ -140,10 +139,9 @@ export const translations = {
     // Navigation
     navDashboard: "নির্বাচনী বিশ্লেষণ",
     navSeats: "বিধানসভা কেন্দ্র পরিক্রমা",
-    navChat: "লাইভ ওয়ার রুম",
+    navChat: "লাইভ চ্যাট",
     navVideo: "ভিডিও কনফারেন্স",
     navProfile: "সদস্য প্রোফাইল",
-    navSchemas: "ডাটাবেস আর্কিটেকচার",
     
     // Roles
     roleCitizen: "নাগরিক",

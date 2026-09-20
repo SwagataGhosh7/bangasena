@@ -6,7 +6,6 @@ import { ElectoralDashboard } from './components/ElectoralDashboard';
 import { SeatExplorer } from './components/SeatExplorer';
 import { LiveChatRoom } from './components/LiveChatRoom';
 import { VideoConference } from './components/VideoConference';
-import { SchemaViewer } from './components/SchemaViewer';
 import { ProfileModal } from './components/ProfileModal';
 import { FirebaseAuthGate } from './components/FirebaseAuthGate';
 import { BangaSenaLogo } from './components/BangaSenaLogo';
@@ -79,10 +78,6 @@ const MainAppContent: React.FC = () => {
 
         {activeTab === 'video' && (
           <VideoConference />
-        )}
-
-        {activeTab === 'schemas' && (
-          <SchemaViewer />
         )}
 
       </main>
