@@ -13,7 +13,11 @@ export const BangaSenaLogo: React.FC<BangaSenaLogoProps> = ({
 }) => {
   return (
     <div 
-      className={`relative inline-flex items-center justify-center shrink-0 ${withRing ? 'bg-gradient-to-br from-amber-500/20 via-orange-500/15 to-transparent p-1 rounded-xl border border-amber-500/30 shadow-md shadow-orange-500/10' : ''}`}
+      className={`relative inline-flex items-center justify-center shrink-0 ${
+        withRing 
+          ? 'bg-white p-1 rounded-2xl border border-orange-200/80 shadow-md shadow-orange-500/10' 
+          : ''
+      }`}
       style={size ? { width: size, height: size } : undefined}
     >
       <img

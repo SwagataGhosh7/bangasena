@@ -88,21 +88,21 @@ export const FirebaseAuthGate: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 flex flex-col justify-center items-center p-4 selection:bg-amber-500 selection:text-slate-950 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-b from-white via-orange-50/40 to-white flex flex-col justify-center items-center p-4 selection:bg-orange-500 selection:text-white relative overflow-hidden">
       
       {/* Background ambient lighting */}
-      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-amber-600/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-orange-600/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-orange-400/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
 
       {/* Top Language Switcher */}
-      <div className="absolute top-4 right-4 sm:top-6 sm:right-6 flex items-center bg-slate-900/90 border border-slate-800 p-1 rounded-xl shadow-lg backdrop-blur">
+      <div className="absolute top-4 right-4 sm:top-6 sm:right-6 flex items-center bg-white border border-orange-200/80 p-1 rounded-xl shadow-sm backdrop-blur">
         <button
           type="button"
           onClick={() => setLanguage('en')}
           className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
             language === 'en'
-              ? 'bg-amber-500 text-slate-950 shadow'
-              : 'text-slate-400 hover:text-white'
+              ? 'bg-orange-500 text-white shadow-sm'
+              : 'text-slate-600 hover:text-orange-600'
           }`}
         >
           English
@@ -112,8 +112,8 @@ export const FirebaseAuthGate: React.FC = () => {
           onClick={() => setLanguage('bn')}
           className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
             language === 'bn'
-              ? 'bg-amber-500 text-slate-950 shadow'
-              : 'text-slate-400 hover:text-white'
+              ? 'bg-orange-500 text-white shadow-sm'
+              : 'text-slate-600 hover:text-orange-600'
           }`}
         >
           বাংলা
@@ -125,25 +125,25 @@ export const FirebaseAuthGate: React.FC = () => {
         {/* Brand Header */}
         <div className="text-center mb-6">
           <div className="inline-flex justify-center mb-3">
-            <BangaSenaLogo size={72} />
+            <BangaSenaLogo size={76} />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
             {isBengali ? 'বঙ্গ সেনা' : 'Banga Sena'}
           </h1>
-          <p className="text-xs sm:text-sm font-semibold text-amber-400 mt-1">
+          <p className="text-xs sm:text-sm font-bold text-orange-600 mt-1">
             {isBengali ? 'জয় বঙ্গ মাতা | পশ্চিমবঙ্গ ২০২৬ নির্বাচনী সদর দপ্তর' : 'Jai Banga Mata | West Bengal 2026 Strategic Portal'}
           </p>
-          <div className="inline-flex items-center gap-1.5 mt-2 bg-slate-800/80 border border-slate-700/80 px-3 py-1 rounded-full text-[11px] text-slate-300">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+          <div className="inline-flex items-center gap-1.5 mt-2.5 bg-orange-50 border border-orange-200 px-3 py-1 rounded-full text-[11px] text-orange-800 font-medium shadow-xs">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
             <span>{isBengali ? 'সুরক্ষিত ক্যাডার লগইন ও প্রবেশদ্বার' : 'Cadre Verification Required'}</span>
           </div>
         </div>
 
         {/* Auth Card */}
-        <div className="bg-slate-900/95 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-black/50 backdrop-blur-md">
+        <div className="bg-white border border-orange-200/80 rounded-3xl p-6 sm:p-8 shadow-xl shadow-orange-950/5">
           
           {/* Tabs: Sign In vs Register */}
-          <div className="grid grid-cols-2 gap-1.5 p-1.5 bg-slate-950/80 rounded-2xl mb-6 text-xs font-bold">
+          <div className="grid grid-cols-2 gap-1.5 p-1.5 bg-orange-50/80 border border-orange-100 rounded-2xl mb-6 text-xs font-bold">
             <button
               type="button"
               onClick={() => {
@@ -152,8 +152,8 @@ export const FirebaseAuthGate: React.FC = () => {
               }}
               className={`py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 ${
                 mode === 'login'
-                  ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-orange-500 text-white shadow-md shadow-orange-500/25'
+                  : 'text-slate-600 hover:text-orange-600'
               }`}
             >
               <LogIn className="w-4 h-4" />
@@ -168,8 +168,8 @@ export const FirebaseAuthGate: React.FC = () => {
               }}
               className={`py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 ${
                 mode === 'signup'
-                  ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-orange-500 text-white shadow-md shadow-orange-500/25'
+                  : 'text-slate-600 hover:text-orange-600'
               }`}
             >
               <UserPlus className="w-4 h-4" />
@@ -307,7 +307,7 @@ export const FirebaseAuthGate: React.FC = () => {
             type="button"
             onClick={handleGoogleSignIn}
             disabled={isSubmitting}
-            className="w-full bg-white hover:bg-slate-100 text-slate-900 font-bold py-3 px-4 rounded-2xl transition-all flex items-center justify-center gap-3 shadow-md hover:shadow-lg disabled:opacity-50 text-xs sm:text-sm mb-2"
+            className="w-full bg-white hover:bg-orange-50/60 text-slate-800 font-bold py-3 px-4 rounded-2xl border border-orange-200 transition-all flex items-center justify-center gap-3 shadow-xs hover:shadow-md disabled:opacity-50 text-xs sm:text-sm mb-2"
           >
             <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
               <path
@@ -340,7 +340,7 @@ export const FirebaseAuthGate: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowDomainHelp(!showDomainHelp)}
-                className="text-[11px] text-slate-400 hover:text-amber-400 transition-colors inline-flex items-center gap-1"
+                className="text-[11px] text-slate-500 hover:text-orange-600 transition-colors inline-flex items-center gap-1"
               >
                 <HelpCircle className="w-3 h-3" />
                 <span>
@@ -352,18 +352,18 @@ export const FirebaseAuthGate: React.FC = () => {
               </button>
 
               {showDomainHelp && (
-                <div className="mt-2.5 p-3 bg-slate-950/90 border border-slate-700/80 rounded-xl text-left text-xs text-slate-300 space-y-2">
-                  <p className="text-[11px] text-slate-400">
+                <div className="mt-2.5 p-3 bg-orange-50 border border-orange-200 rounded-xl text-left text-xs text-slate-700 space-y-2">
+                  <p className="text-[11px] text-slate-600">
                     {isBengali 
                       ? 'AI Studio প্রিভিউ কন্টেইনারে চলার কারণে Firebase Console এ run.app ডোমেইনটি অনুমোদিত থাকা প্রয়োজন।' 
                       : 'To use Google OAuth in AI Studio, add "run.app" to Firebase Console -> Authentication -> Settings -> Authorized Domains.'}
                   </p>
-                  <div className="flex items-center justify-between bg-slate-900 px-2.5 py-1.5 rounded border border-slate-800">
-                    <span className="font-mono text-amber-300 text-xs">run.app</span>
+                  <div className="flex items-center justify-between bg-white px-2.5 py-1.5 rounded border border-orange-200">
+                    <span className="font-mono text-orange-700 text-xs font-bold">run.app</span>
                     <button
                       type="button"
                       onClick={() => copyToClipboard('run.app', 'run.app-helper')}
-                      className="text-[10px] bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-2 py-0.5 rounded transition-colors"
+                      className="text-[10px] bg-orange-500 hover:bg-orange-400 text-white font-bold px-2 py-0.5 rounded transition-colors"
                     >
                       {copiedItem === 'run.app-helper' ? 'Copied!' : 'Copy'}
                     </button>
@@ -373,7 +373,7 @@ export const FirebaseAuthGate: React.FC = () => {
                       href="https://console.firebase.google.com/project/bangasena-f0eb3/authentication/settings"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-amber-400 hover:underline inline-flex items-center gap-1"
+                      className="text-orange-600 font-bold hover:underline inline-flex items-center gap-1"
                     >
                       <ExternalLink className="w-3 h-3" />
                       <span>Firebase Authorized Domains</span>
@@ -382,7 +382,7 @@ export const FirebaseAuthGate: React.FC = () => {
                       href={typeof window !== 'undefined' ? window.location.href : '#'}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-slate-400 hover:text-white inline-flex items-center gap-1"
+                      className="text-slate-600 hover:text-slate-900 inline-flex items-center gap-1"
                     >
                       <Globe className="w-3 h-3" />
                       <span>Open in New Tab</span>
@@ -395,11 +395,11 @@ export const FirebaseAuthGate: React.FC = () => {
 
           {/* Divider */}
           <div className="flex items-center my-4">
-            <div className="flex-1 border-t border-slate-800"></div>
-            <span className="px-3 text-[11px] text-slate-400 font-semibold uppercase tracking-wider">
+            <div className="flex-1 border-t border-orange-100"></div>
+            <span className="px-3 text-[11px] text-slate-400 font-bold uppercase tracking-wider">
               {isBengali ? 'অথবা ইমেইল দিয়ে' : 'or with email'}
             </span>
-            <div className="flex-1 border-t border-slate-800"></div>
+            <div className="flex-1 border-t border-orange-100"></div>
           </div>
 
           {/* Form */}
@@ -408,7 +408,7 @@ export const FirebaseAuthGate: React.FC = () => {
             {/* Full Name for Registration */}
             {mode === 'signup' && (
               <div>
-                <label className="block text-slate-300 text-xs font-semibold mb-1">
+                <label className="block text-slate-700 text-xs font-bold mb-1">
                   {isBengali ? 'পূর্ণ নাম' : 'Full Name'}
                 </label>
                 <div className="relative">
@@ -419,7 +419,7 @@ export const FirebaseAuthGate: React.FC = () => {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder={isBengali ? 'আপনার পূর্ণ নাম লিখুন' : 'e.g., Swagata Ghosh'}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+                    className="w-full bg-white border border-orange-200 rounded-xl pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/10"
                   />
                 </div>
               </div>
@@ -427,7 +427,7 @@ export const FirebaseAuthGate: React.FC = () => {
 
             {/* Email Address */}
             <div>
-              <label className="block text-slate-300 text-xs font-semibold mb-1">
+              <label className="block text-slate-700 text-xs font-bold mb-1">
                 {isBengali ? 'ইমেইল ঠিকানা' : 'Email Address'}
               </label>
               <div className="relative">
@@ -438,14 +438,14 @@ export const FirebaseAuthGate: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+                  className="w-full bg-white border border-orange-200 rounded-xl pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/10"
                 />
               </div>
             </div>
 
             {/* Password */}
             <div>
-              <label className="block text-slate-300 text-xs font-semibold mb-1">
+              <label className="block text-slate-700 text-xs font-bold mb-1">
                 {isBengali ? 'পাসওয়ার্ড' : 'Password'}
               </label>
               <div className="relative">
@@ -457,7 +457,7 @@ export const FirebaseAuthGate: React.FC = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+                  className="w-full bg-white border border-orange-200 rounded-xl pl-9 pr-3 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/10"
                 />
               </div>
             </div>
@@ -466,13 +466,13 @@ export const FirebaseAuthGate: React.FC = () => {
             {mode === 'signup' && (
               <div className="grid grid-cols-2 gap-3 pt-1">
                 <div>
-                  <label className="block text-slate-300 text-xs font-semibold mb-1">
+                  <label className="block text-slate-700 text-xs font-bold mb-1">
                     {isBengali ? 'জেলা' : 'District'}
                   </label>
                   <select
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-amber-500 cursor-pointer"
+                    className="w-full bg-white border border-orange-200 rounded-xl px-2.5 py-2 text-xs text-slate-800 focus:outline-none focus:border-orange-500 cursor-pointer"
                   >
                     {WEST_BENGAL_DISTRICTS.map((d) => (
                       <option key={d.id} value={d.name}>
@@ -483,13 +483,13 @@ export const FirebaseAuthGate: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-slate-300 text-xs font-semibold mb-1">
+                  <label className="block text-slate-700 text-xs font-bold mb-1">
                     {isBengali ? 'দায়িত্ব / পদ' : 'Role'}
                   </label>
                   <select
                     value={role}
                     onChange={(e) => setRole(e.target.value as RoleType)}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-amber-500 cursor-pointer"
+                    className="w-full bg-white border border-orange-200 rounded-xl px-2.5 py-2 text-xs text-slate-800 focus:outline-none focus:border-orange-500 cursor-pointer"
                   >
                     <option value="Party Lead">Party Lead</option>
                     <option value="Candidate">Candidate</option>
@@ -504,7 +504,7 @@ export const FirebaseAuthGate: React.FC = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black py-3 px-4 rounded-2xl transition-all shadow-lg shadow-amber-500/25 disabled:opacity-50 text-xs sm:text-sm flex items-center justify-center gap-2 mt-4"
+              className="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-black py-3 px-4 rounded-2xl transition-all shadow-lg shadow-orange-500/25 disabled:opacity-50 text-xs sm:text-sm flex items-center justify-center gap-2 mt-4"
             >
               <span>
                 {isSubmitting 

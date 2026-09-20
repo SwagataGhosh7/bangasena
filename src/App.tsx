@@ -27,16 +27,16 @@ const MainAppContent: React.FC = () => {
   // 1. Loading Authentication State
   if (isLoadingAuth) {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-4 text-center">
-        <BangaSenaLogo size={80} />
-        <h2 className="text-xl font-bold text-white mt-4 tracking-tight">
+      <div className="min-h-screen bg-white flex flex-col items-center justify-center p-4 text-center">
+        <BangaSenaLogo size={90} />
+        <h2 className="text-xl font-black text-slate-900 mt-5 tracking-tight">
           {isBengali ? 'বঙ্গ সেনা পোর্টাল চালু হচ্ছে...' : 'Initializing Banga Sena...'}
         </h2>
-        <p className="text-xs text-amber-400 mt-1 font-mono">
+        <p className="text-xs text-orange-600 mt-1 font-semibold tracking-wide">
           {isBengali ? 'ক্যাডার প্রমাণীকরণ যাচাই করা হচ্ছে' : 'Verifying Cadre Credentials'}
         </p>
-        <div className="w-40 h-1 bg-slate-800 rounded-full mt-5 overflow-hidden">
-          <div className="w-full h-full bg-amber-500 animate-pulse"></div>
+        <div className="w-48 h-1.5 bg-orange-100 rounded-full mt-5 overflow-hidden">
+          <div className="w-full h-full bg-gradient-to-r from-orange-500 to-amber-500 animate-pulse"></div>
         </div>
       </div>
     );
@@ -49,7 +49,7 @@ const MainAppContent: React.FC = () => {
 
   // 3. Authenticated Cadre Application
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950">
+    <div className="min-h-screen bg-[#FFFDFB] text-slate-800 flex flex-col font-sans selection:bg-orange-500 selection:text-white">
       
       {/* Top Navbar with Sign Out workflow */}
       <Navbar 
@@ -91,26 +91,26 @@ const MainAppContent: React.FC = () => {
       <ProfileModal />
 
       {/* Footer */}
-      <footer className="bg-slate-900 border-t border-slate-800 py-8 px-4 text-center text-xs text-slate-400 mt-auto">
+      <footer className="bg-white border-t border-orange-100 py-8 px-4 text-center text-xs text-slate-500 mt-auto shadow-sm">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <BangaSenaLogo size={28} withRing={false} />
-            <span className="font-bold text-white text-sm">
+            <span className="font-bold text-slate-900 text-sm">
               {isBengali ? 'বঙ্গ সেনা' : 'Banga Sena'} (WB-2026)
             </span>
-            <span className="text-slate-500">|</span>
-            <span className="text-amber-400 font-medium">
+            <span className="text-orange-300">|</span>
+            <span className="text-orange-600 font-bold">
               {isBengali ? 'জয় বঙ্গ মাতা' : 'Jai Banga Mata'}
             </span>
           </div>
 
-          <div className="text-slate-400">
+          <div className="text-slate-600 font-medium">
             {isBengali ? 'বাঙালির সাথে, বাঙালির পাশে — সর্বস্বত্ব সংরক্ষিত ২০২৬' : 'Bangalir Sathe, Bangalir Pashe — Dedicated to Bengal\'s Progress 2026'}
           </div>
 
           <div className="flex items-center gap-3 text-slate-500">
-            <span className="flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span className="flex items-center gap-1.5 font-medium bg-orange-50 px-2.5 py-1 rounded-full border border-orange-100 text-orange-700">
+              <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
               294 VS & 42 LS Active
             </span>
           </div>

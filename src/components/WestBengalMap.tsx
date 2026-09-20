@@ -450,13 +450,13 @@ export const WestBengalMap: React.FC<WestBengalMapProps> = ({
     if (viewMetric === 'momentum') {
       switch (district.bangaSenaMomentum) {
         case 'Very High':
-          return '#D97706'; // rich amber
+          return '#EA580C'; // rich tiger orange
         case 'Surging':
-          return '#EA580C'; // fiery orange
+          return '#F97316'; // vibrant orange
         case 'High':
-          return '#059669'; // emerald
+          return '#FB923C'; // bright warm orange
         default:
-          return '#334155'; // slate
+          return '#FED7AA'; // soft orange tone
       }
     } else if (viewMetric === 'lead2024') {
       switch (district.leadParty2024) {
@@ -467,30 +467,30 @@ export const WestBengalMap: React.FC<WestBengalMapProps> = ({
         case 'INC':
           return '#3B82F6';
         default:
-          return '#64748B';
+          return '#94A3B8';
       }
     } else {
       // By Assembly seats count (density)
-      if (district.seats >= 20) return '#475569';
-      if (district.seats >= 12) return '#334155';
-      return '#1E293B';
+      if (district.seats >= 20) return '#C2410C';
+      if (district.seats >= 12) return '#EA580C';
+      return '#FDBA74';
     }
   };
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-2xl space-y-5">
+    <div className="bg-white border border-orange-100/90 rounded-3xl p-5 shadow-sm space-y-5">
       
       {/* Map Control Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-orange-100">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
-            <h3 className="text-lg font-black text-white flex items-center gap-2">
-              <MapPin className="w-5 h-5 text-amber-400" />
+            <span className="w-2.5 h-2.5 rounded-full bg-orange-500 animate-ping"></span>
+            <h3 className="text-lg font-black text-slate-900 flex items-center gap-2">
+              <MapPin className="w-5 h-5 text-orange-600" />
               <span>{isBengali ? 'পশ্চিমবঙ্গের ২৩ জেলা নির্বাচনী মানচিত্র' : 'Interactive Map of West Bengal (23 Districts)'}</span>
             </h3>
           </div>
-          <p className="text-slate-400 text-xs mt-0.5">
+          <p className="text-slate-500 text-xs mt-0.5 font-medium">
             {isBengali 
               ? 'জেলায় ক্লিক করে সংশ্লিষ্ট বিধানসভা কেন্দ্র, ২০২৪ লোকসভা লিড ও ২০২৬ বঙ্গ সেনা সম্ভাবনা পর্যবেক্ষণ করুন' 
               : 'Click any district to reveal assembly seats, 2024 Lok Sabha leads, and Banga Sena ground readiness.'}
@@ -498,13 +498,13 @@ export const WestBengalMap: React.FC<WestBengalMapProps> = ({
         </div>
 
         {/* Metric Layer Switcher */}
-        <div className="flex items-center gap-1.5 bg-slate-800 p-1 rounded-xl border border-slate-700 text-xs font-semibold">
+        <div className="flex items-center gap-1.5 bg-orange-50 p-1 rounded-xl border border-orange-200 text-xs font-semibold">
           <button
             onClick={() => setViewMetric('momentum')}
             className={`px-3 py-1.5 rounded-lg transition-all ${
               viewMetric === 'momentum' 
-                ? 'bg-amber-500 text-slate-950 font-bold shadow' 
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-orange-500 text-white font-bold shadow-xs' 
+                : 'text-slate-600 hover:text-orange-600'
             }`}
           >
             {isBengali ? 'বঙ্গ সেনা সম্ভাবনা' : 'Banga Sena Swing'}
@@ -513,8 +513,8 @@ export const WestBengalMap: React.FC<WestBengalMapProps> = ({
             onClick={() => setViewMetric('lead2024')}
             className={`px-3 py-1.5 rounded-lg transition-all ${
               viewMetric === 'lead2024' 
-                ? 'bg-amber-500 text-slate-950 font-bold shadow' 
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-orange-500 text-white font-bold shadow-xs' 
+                : 'text-slate-600 hover:text-orange-600'
             }`}
           >
             {isBengali ? '২০২৪ লিড' : '2024 Leads'}
@@ -523,8 +523,8 @@ export const WestBengalMap: React.FC<WestBengalMapProps> = ({
             onClick={() => setViewMetric('seats')}
             className={`px-3 py-1.5 rounded-lg transition-all ${
               viewMetric === 'seats' 
-                ? 'bg-amber-500 text-slate-950 font-bold shadow' 
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-orange-500 text-white font-bold shadow-xs' 
+                : 'text-slate-600 hover:text-orange-600'
             }`}
           >
             {isBengali ? 'আসন সংখ্যা' : 'Seat Density'}
@@ -536,19 +536,19 @@ export const WestBengalMap: React.FC<WestBengalMapProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
         {/* Left / Center: Interactive SVG Map */}
-        <div className="lg:col-span-7 bg-slate-950/80 border border-slate-800/80 rounded-2xl p-4 flex flex-col items-center justify-center relative overflow-hidden">
+        <div className="lg:col-span-7 bg-orange-50/30 border border-orange-100 rounded-2xl p-4 flex flex-col items-center justify-center relative overflow-hidden">
           
           {/* Legend Badges */}
-          <div className="absolute top-4 left-4 z-10 bg-slate-900/90 backdrop-blur-md px-3 py-2 rounded-xl border border-slate-700 text-[11px] space-y-1.5 shadow-lg">
-            <span className="font-bold text-slate-300 block uppercase tracking-wider text-[10px]">
+          <div className="absolute top-4 left-4 z-10 bg-white/95 backdrop-blur-md px-3 py-2 rounded-xl border border-orange-200 text-[11px] space-y-1.5 shadow-sm text-slate-700">
+            <span className="font-bold text-slate-800 block uppercase tracking-wider text-[10px]">
               {viewMetric === 'momentum' ? (isBengali ? 'সম্ভাবনা স্তর' : 'Swing Momentum') : (isBengali ? 'রাজনৈতিক লিড' : 'Political Affiliation')}
             </span>
             {viewMetric === 'momentum' ? (
               <div className="flex flex-col gap-1 text-[10px]">
-                <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-amber-600"></span> Very High (দারুণ প্রভাব)</span>
-                <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-orange-600"></span> Surging (তীব্র উত্থান)</span>
-                <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-emerald-600"></span> High (উচ্চ প্রভাব)</span>
-                <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-amber-400"></span> Selected (নির্বাচিত জেলা)</span>
+                <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-[#EA580C]"></span> Very High (দারুণ প্রভাব)</span>
+                <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-[#F97316]"></span> Surging (তীব্র উত্থান)</span>
+                <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-[#FB923C]"></span> High (উচ্চ প্রভাব)</span>
+                <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-[#FED7AA] border border-orange-300"></span> Moderate (সাধারণ)</span>
               </div>
             ) : viewMetric === 'lead2024' ? (
               <div className="flex flex-col gap-1 text-[10px]">
@@ -558,9 +558,9 @@ export const WestBengalMap: React.FC<WestBengalMapProps> = ({
               </div>
             ) : (
               <div className="flex flex-col gap-1 text-[10px]">
-                <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-slate-600"></span> 20+ Seats</span>
-                <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-slate-700"></span> 10-19 Seats</span>
-                <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-slate-800"></span> &lt;10 Seats</span>
+                <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-[#C2410C]"></span> 20+ Seats</span>
+                <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-[#EA580C]"></span> 12-19 Seats</span>
+                <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded bg-[#FDBA74]"></span> &lt;12 Seats</span>
               </div>
             )}
           </div>
@@ -573,7 +573,7 @@ export const WestBengalMap: React.FC<WestBengalMapProps> = ({
                 const found = WB_DISTRICT_PATHS.find(d => d.id === e.target.value);
                 if (found) handleDistrictClick(found);
               }}
-              className="bg-slate-900/90 text-amber-300 text-xs rounded-xl border border-slate-700 px-3 py-1.5 outline-none font-semibold cursor-pointer shadow-lg backdrop-blur-md"
+              className="bg-white text-orange-900 text-xs rounded-xl border border-orange-200 px-3 py-1.5 outline-none font-bold cursor-pointer shadow-sm backdrop-blur-md"
             >
               {WB_DISTRICT_PATHS.map((d) => (
                 <option key={d.id} value={d.id}>
@@ -587,13 +587,13 @@ export const WestBengalMap: React.FC<WestBengalMapProps> = ({
           <div className="w-full max-w-[460px] aspect-[540/680] relative my-2">
             <svg
               viewBox="0 0 540 680"
-              className="w-full h-full drop-shadow-xl select-none"
+              className="w-full h-full drop-shadow-sm select-none"
               xmlns="http://www.w3.org/2000/svg"
             >
               {/* Background Glow */}
               <defs>
                 <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feDropShadow dx="0" dy="2" stdDeviation="4" floodColor="#f59e0b" floodOpacity="0.6"/>
+                  <feDropShadow dx="0" dy="2" stdDeviation="4" floodColor="#ea580c" floodOpacity="0.5"/>
                 </filter>
               </defs>
 
@@ -606,13 +606,13 @@ export const WestBengalMap: React.FC<WestBengalMapProps> = ({
                   <g key={district.id} className="cursor-pointer transition-all duration-200">
                     <path
                       d={district.d}
-                      fill={getDistrictFill(district)}
-                      stroke={isSelected ? '#FFFFFF' : isHovered ? '#FCD34D' : '#0F172A'}
-                      strokeWidth={isSelected ? 2.5 : isHovered ? 2 : 1}
+                      fill={isSelected ? '#9A3412' : getDistrictFill(district)}
+                      stroke={isSelected ? '#FFFFFF' : isHovered ? '#C2410C' : '#FFFFFF'}
+                      strokeWidth={isSelected ? 3 : isHovered ? 2.2 : 1.2}
                       strokeLinejoin="round"
                       strokeLinecap="round"
                       filter={isSelected ? 'url(#glow)' : undefined}
-                      className="transition-all duration-200 hover:brightness-125"
+                      className="transition-all duration-200 hover:brightness-105"
                       onClick={() => handleDistrictClick(district)}
                       onMouseEnter={() => setHoveredDistrictId(district.id)}
                       onMouseLeave={() => setHoveredDistrictId(null)}
@@ -627,9 +627,9 @@ export const WestBengalMap: React.FC<WestBengalMapProps> = ({
                       textAnchor="middle"
                       dominantBaseline="central"
                       pointerEvents="none"
-                      fill={isSelected ? '#0F172A' : '#F1F5F9'}
-                      fontWeight={isSelected ? '900' : '600'}
-                      fontSize={isSelected ? '10px' : '8.5px'}
+                      fill={isSelected ? '#FFFFFF' : '#0F172A'}
+                      fontWeight={isSelected ? '900' : '700'}
+                      fontSize={isSelected ? '10.5px' : '8.5px'}
                       className="select-none tracking-tight font-sans"
                     >
                       {isBengali ? district.nameBn : district.name}
@@ -640,7 +640,7 @@ export const WestBengalMap: React.FC<WestBengalMapProps> = ({
             </svg>
           </div>
 
-          <div className="text-[11px] text-slate-500 font-mono text-center">
+          <div className="text-[11px] text-slate-500 font-semibold text-center">
             {isBengali ? 'মানচিত্রে যে কোনো জেলার ওপর ক্লিক করুন' : 'Click on any district boundary to drill down'}
           </div>
         </div>
@@ -649,21 +649,21 @@ export const WestBengalMap: React.FC<WestBengalMapProps> = ({
         <div className="lg:col-span-5 space-y-4">
           
           {/* District Header Overview Box */}
-          <div className="bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 rounded-2xl p-5 shadow-xl">
+          <div className="bg-white border border-orange-200/90 rounded-2xl p-5 shadow-sm">
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider block mb-0.5">
+                <span className="text-[10px] font-bold text-orange-600 uppercase tracking-wider block mb-0.5">
                   {currentDistrict.region} Region
                 </span>
-                <h4 className="text-2xl font-black text-white flex items-center gap-2">
+                <h4 className="text-2xl font-black text-slate-900 flex items-center gap-2">
                   <span>{isBengali ? currentDistrict.nameBn : currentDistrict.name}</span>
-                  <span className="text-sm font-normal text-slate-400">
+                  <span className="text-sm font-normal text-slate-500">
                     ({isBengali ? currentDistrict.name : currentDistrict.nameBn})
                   </span>
                 </h4>
               </div>
 
-              <div className="bg-amber-500/20 text-amber-300 border border-amber-500/40 px-3 py-1 rounded-xl text-center">
+              <div className="bg-orange-500 text-white px-3 py-1 rounded-xl text-center shadow-xs">
                 <span className="block text-lg font-black leading-none">{currentDistrict.seats}</span>
                 <span className="text-[9px] uppercase font-bold tracking-tight">
                   {isBengali ? 'বিধানসভা আসন' : 'VS Seats'}
@@ -672,31 +672,31 @@ export const WestBengalMap: React.FC<WestBengalMapProps> = ({
             </div>
 
             {/* District Quick Facts Grid */}
-            <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-slate-700/60 text-xs">
-              <div className="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
-                <span className="text-[10px] text-slate-400 block">{isBengali ? '২০২৪ লোকসভা লিড' : '2024 LS Lead'}</span>
-                <span className={`font-bold ${currentDistrict.leadParty2024 === 'AITC' ? 'text-emerald-400' : 'text-orange-400'}`}>
+            <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-orange-100 text-xs">
+              <div className="bg-orange-50/50 p-2.5 rounded-xl border border-orange-100">
+                <span className="text-[10px] text-slate-500 font-semibold block">{isBengali ? '২০২৪ লোকসভা লিড' : '2024 LS Lead'}</span>
+                <span className={`font-bold ${currentDistrict.leadParty2024 === 'AITC' ? 'text-emerald-700' : 'text-orange-700'}`}>
                   {currentDistrict.leadParty2024}
                 </span>
               </div>
 
-              <div className="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
-                <span className="text-[10px] text-slate-400 block">{isBengali ? '২০২১ বিজয়ী দল' : '2021 Winner'}</span>
-                <span className={`font-bold ${currentDistrict.winner2021 === 'AITC' ? 'text-emerald-400' : 'text-orange-400'}`}>
+              <div className="bg-orange-50/50 p-2.5 rounded-xl border border-orange-100">
+                <span className="text-[10px] text-slate-500 font-semibold block">{isBengali ? '২০২১ বিজয়ী দল' : '2021 Winner'}</span>
+                <span className={`font-bold ${currentDistrict.winner2021 === 'AITC' ? 'text-emerald-700' : 'text-orange-700'}`}>
                   {currentDistrict.winner2021}
                 </span>
               </div>
 
-              <div className="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
-                <span className="text-[10px] text-slate-400 block">{isBengali ? 'বঙ্গ সেনা সম্ভাবনা' : 'Banga Sena Trend'}</span>
-                <span className="font-bold text-amber-400">
+              <div className="bg-orange-50/50 p-2.5 rounded-xl border border-orange-100">
+                <span className="text-[10px] text-slate-500 font-semibold block">{isBengali ? 'বঙ্গ সেনা সম্ভাবনা' : 'Banga Sena Trend'}</span>
+                <span className="font-bold text-orange-600">
                   {currentDistrict.bangaSenaMomentum}
                 </span>
               </div>
 
-              <div className="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
-                <span className="text-[10px] text-slate-400 block">{isBengali ? 'শীর্ষ কেন্দ্র' : 'Key Epicenter'}</span>
-                <span className="font-bold text-white truncate block">
+              <div className="bg-orange-50/50 p-2.5 rounded-xl border border-orange-100">
+                <span className="text-[10px] text-slate-500 font-semibold block">{isBengali ? 'শীর্ষ কেন্দ্র' : 'Key Epicenter'}</span>
+                <span className="font-bold text-slate-900 truncate block">
                   {currentDistrict.topConstituency}
                 </span>
               </div>
@@ -704,13 +704,13 @@ export const WestBengalMap: React.FC<WestBengalMapProps> = ({
           </div>
 
           {/* Highlighted Vidhan Sabha Constituencies in this District */}
-          <div className="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-4 shadow-xl space-y-3">
+          <div className="bg-white border border-orange-100 rounded-2xl p-4 shadow-sm space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                <Vote className="w-3.5 h-3.5 text-amber-400" />
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                <Vote className="w-3.5 h-3.5 text-orange-600" />
                 <span>{isBengali ? 'বিধানসভা কেন্দ্র ডেটা' : 'Vidhan Sabha Seat Data'}</span>
               </span>
-              <span className="text-[10px] text-amber-400 font-mono">
+              <span className="text-[10px] text-orange-600 font-mono font-bold">
                 {districtConstituencies.length > 0 ? `${districtConstituencies.length} Analyzed` : 'Constituency Registry'}
               </span>
             </div>
@@ -721,19 +721,19 @@ export const WestBengalMap: React.FC<WestBengalMapProps> = ({
                   <div
                     key={seat.id}
                     onClick={() => onSelectConstituency && onSelectConstituency(seat)}
-                    className="bg-slate-900 border border-slate-700/80 hover:border-amber-500/60 rounded-xl p-3 transition-all cursor-pointer group shadow"
+                    className="bg-white border border-orange-100 hover:border-orange-300 rounded-xl p-3 transition-all cursor-pointer group shadow-2xs hover:shadow-xs"
                   >
                     <div className="flex items-start justify-between mb-1">
                       <div>
                         <div className="flex items-center gap-1.5">
-                          <span className="text-[10px] font-mono bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded">
+                          <span className="text-[10px] font-mono bg-orange-50 text-orange-800 px-1.5 py-0.5 rounded font-bold border border-orange-100">
                             #{seat.code}
                           </span>
-                          <h5 className="font-bold text-white text-xs group-hover:text-amber-400 transition-colors">
+                          <h5 className="font-bold text-slate-900 text-xs group-hover:text-orange-600 transition-colors">
                             {isBengali ? seat.nameBn : seat.name}
                           </h5>
                         </div>
-                        <span className="text-[10px] text-slate-400 block mt-0.5">
+                        <span className="text-[10px] text-slate-500 font-medium block mt-0.5">
                           LS: {seat.lokSabhaAffiliation}
                         </span>
                       </div>
@@ -741,26 +741,26 @@ export const WestBengalMap: React.FC<WestBengalMapProps> = ({
                       <div className="text-right">
                         <span className={`inline-block px-1.5 py-0.5 rounded text-[9px] font-bold ${
                           seat.leadParty2024 === 'AITC' 
-                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' 
-                            : 'bg-orange-500/20 text-orange-300 border border-orange-500/30'
+                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' 
+                            : 'bg-orange-50 text-orange-700 border border-orange-200'
                         }`}>
                           2024: {seat.leadParty2024} (+{seat.leadMargin2024?.toLocaleString()})
                         </span>
-                        <span className="block text-[10px] text-slate-400 font-mono mt-0.5">
+                        <span className="block text-[10px] text-slate-500 font-mono mt-0.5 font-medium">
                           Turnout: {seat.turnout2021}%
                         </span>
                       </div>
                     </div>
 
                     {/* Cadre in charge / candidate banner & quick actions */}
-                    <div className="mt-2 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px]">
+                    <div className="mt-2 pt-2 border-t border-orange-50 flex items-center justify-between text-[11px]">
                       {seat.bangaSenaCandidate ? (
-                        <div className="flex items-center gap-1.5 text-amber-300 font-semibold truncate max-w-[150px]">
-                          <Users className="w-3 h-3 text-amber-400 shrink-0" />
+                        <div className="flex items-center gap-1.5 text-orange-800 font-bold truncate max-w-[150px]">
+                          <Users className="w-3 h-3 text-orange-600 shrink-0" />
                           <span className="truncate">{isBengali ? seat.bangaSenaCandidate.nameBn : seat.bangaSenaCandidate.name}</span>
                         </div>
                       ) : (
-                        <span className="text-[10px] text-slate-400">{seat.region}</span>
+                        <span className="text-[10px] text-slate-500 font-medium">{seat.region}</span>
                       )}
 
                       <div className="flex items-center gap-2">
@@ -770,14 +770,14 @@ export const WestBengalMap: React.FC<WestBengalMapProps> = ({
                             e.stopPropagation();
                             generateConstituencyPDF(seat, isBengali);
                           }}
-                          className="px-2 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500 text-amber-300 hover:text-slate-950 text-[10px] font-bold border border-amber-500/30 transition-all flex items-center gap-1"
+                          className="px-2 py-0.5 rounded bg-orange-50 hover:bg-orange-500 text-orange-700 hover:text-white text-[10px] font-bold border border-orange-200 transition-all flex items-center gap-1 shadow-2xs"
                           title="Download PDF Dossier"
                         >
                           <Download className="w-2.5 h-2.5" />
                           <span>PDF</span>
                         </button>
 
-                        <span className="text-[10px] text-slate-400 font-mono">
+                        <span className="text-[10px] text-slate-500 font-mono font-bold">
                           {seat.candidateScore?.overallRating}/100
                         </span>
                       </div>
@@ -786,19 +786,19 @@ export const WestBengalMap: React.FC<WestBengalMapProps> = ({
                 ))}
               </div>
             ) : (
-              <div className="bg-slate-900/80 rounded-xl p-4 text-center border border-slate-800">
-                <Info className="w-5 h-5 text-amber-400 mx-auto mb-1.5" />
-                <p className="text-xs text-slate-300 font-semibold">
+              <div className="bg-orange-50/50 rounded-xl p-4 text-center border border-orange-100">
+                <Info className="w-5 h-5 text-orange-600 mx-auto mb-1.5" />
+                <p className="text-xs text-slate-800 font-bold">
                   {currentDistrict.name} ({currentDistrict.nameBn})
                 </p>
-                <p className="text-[11px] text-slate-400 mt-1">
+                <p className="text-[11px] text-slate-600 mt-1">
                   {isBengali 
                     ? `এই জেলার ${currentDistrict.seats}টি বিধানসভা কেন্দ্রের বুথ কমিটি ডাটাবেস প্রস্তুত করা হচ্ছে।` 
                     : `Full 294-seat directory includes all ${currentDistrict.seats} seats for this district.`}
                 </p>
                 <button
                   onClick={() => onSelectDistrict && onSelectDistrict(currentDistrict.name)}
-                  className="mt-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3 py-1.5 rounded-lg text-xs transition-colors inline-flex items-center gap-1"
+                  className="mt-3 bg-orange-500 hover:bg-orange-600 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition-colors inline-flex items-center gap-1 shadow-xs"
                 >
                   <span>{isBengali ? 'আসন অনুসন্ধানে দেখুন' : 'Explore in Seat Explorer'}</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -809,7 +809,7 @@ export const WestBengalMap: React.FC<WestBengalMapProps> = ({
             {/* Quick District Action button */}
             <button
               onClick={() => onSelectDistrict && onSelectDistrict(currentDistrict.name)}
-              className="w-full bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold py-2 px-3 rounded-xl text-xs transition-colors flex items-center justify-center gap-1 border border-slate-700"
+              className="w-full bg-orange-50 hover:bg-orange-100 text-orange-800 font-bold py-2 px-3 rounded-xl text-xs transition-colors flex items-center justify-center gap-1 border border-orange-200"
             >
               <span>{isBengali ? `${currentDistrict.nameBn} জেলার আসন তালিকা দেখুন` : `View All ${currentDistrict.name} Seats`}</span>
               <ChevronRight className="w-4 h-4" />

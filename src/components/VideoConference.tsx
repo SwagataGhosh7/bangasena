@@ -175,45 +175,45 @@ export const VideoConference: React.FC = () => {
     <div className="space-y-4 pb-12">
       
       {/* Conference Room Header Bar */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-white border border-orange-100 rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <Radio className={`w-4 h-4 ${isInCall ? 'text-emerald-400 animate-pulse' : 'text-slate-500'}`} />
-            <h2 className="text-xl font-bold text-white">
+            <Radio className={`w-4 h-4 ${isInCall ? 'text-emerald-500 animate-pulse' : 'text-slate-400'}`} />
+            <h2 className="text-xl font-bold text-slate-900">
               {t('videoTitle')}
             </h2>
           </div>
-          <p className="text-slate-400 text-xs mt-0.5">
+          <p className="text-slate-500 text-xs mt-0.5 font-medium">
             {t('videoSubtitle')}
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           {isInCall && (
-            <div className="bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-700 text-xs font-mono text-emerald-400 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <div className="bg-orange-50 px-3 py-1.5 rounded-xl border border-orange-200 text-xs font-mono text-orange-700 flex items-center gap-2 font-semibold">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
               <span>{formatTime(callDuration)}</span>
             </div>
           )}
 
-          <div className="bg-amber-500/15 text-amber-300 border border-amber-500/30 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
+          <div className="bg-orange-50 text-orange-800 border border-orange-200 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+            <ShieldCheck className="w-3.5 h-3.5 text-orange-600" />
             <span>Room: {ROOM_ID}</span>
           </div>
 
           <button
             type="button"
             onClick={handleCopyInviteLink}
-            className="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 hover:text-white transition-colors flex items-center gap-1.5 shadow-sm"
+            className="px-3 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-orange-50 border border-orange-200 text-slate-700 hover:text-orange-700 transition-colors flex items-center gap-1.5 shadow-xs"
           >
             {copiedLink ? (
               <>
-                <Check className="w-3.5 h-3.5 text-emerald-400" />
-                <span className="text-emerald-400">{isBengali ? 'কপি হয়েছে!' : 'Copied!'}</span>
+                <Check className="w-3.5 h-3.5 text-emerald-600" />
+                <span className="text-emerald-600">{isBengali ? 'কপি হয়েছে!' : 'Copied!'}</span>
               </>
             ) : (
               <>
-                <Copy className="w-3.5 h-3.5 text-amber-400" />
+                <Copy className="w-3.5 h-3.5 text-orange-600" />
                 <span>{isBengali ? 'লিংক কপি করুন' : 'Copy Room Link'}</span>
               </>
             )}
@@ -223,11 +223,11 @@ export const VideoConference: React.FC = () => {
 
       {/* Main Video Conference Stage */}
       {isInCall ? (
-        <div className="bg-slate-950 border border-slate-800 rounded-3xl p-4 sm:p-6 shadow-2xl relative">
+        <div className="bg-white border border-orange-100 rounded-3xl p-4 sm:p-6 shadow-sm relative">
           
           {/* Main Stage: Screen share or Camera Feed */}
           {isScreenSharing ? (
-            <div className="relative bg-slate-900 border-2 border-amber-500/60 rounded-2xl overflow-hidden min-h-[460px] flex items-center justify-center shadow-2xl mb-4">
+            <div className="relative bg-slate-900 border-2 border-orange-400 rounded-2xl overflow-hidden min-h-[460px] flex items-center justify-center shadow-lg mb-4">
               <video
                 ref={screenVideoRef}
                 autoPlay
@@ -236,13 +236,13 @@ export const VideoConference: React.FC = () => {
               />
 
               {/* Top Banner indicating Screen Presentation */}
-              <div className="absolute top-4 left-4 bg-slate-950/80 backdrop-blur border border-amber-500/40 text-amber-300 px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2">
-                <Monitor className="w-4 h-4 text-amber-400 animate-pulse" />
+              <div className="absolute top-4 left-4 bg-white/90 backdrop-blur border border-orange-300 text-orange-800 px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 shadow-sm">
+                <Monitor className="w-4 h-4 text-orange-600 animate-pulse" />
                 <span>{isBengali ? 'আপনার স্ক্রিন শেয়ার হচ্ছে' : 'Presenting Your Screen to Briefing Room'}</span>
               </div>
 
               {/* PiP Camera Tile */}
-              <div className="absolute bottom-4 right-4 w-44 h-32 bg-slate-950 rounded-xl overflow-hidden border-2 border-amber-400/80 shadow-2xl z-10">
+              <div className="absolute bottom-4 right-4 w-44 h-32 bg-slate-950 rounded-xl overflow-hidden border-2 border-orange-400 shadow-2xl z-10">
                 <video
                   ref={localVideoRef}
                   autoPlay
@@ -253,19 +253,19 @@ export const VideoConference: React.FC = () => {
                 {isVideoOff && (
                   <div className="w-full h-full flex flex-col items-center justify-center p-2 bg-slate-900">
                     <BangaSenaLogo size={28} withRing={false} />
-                    <span className="text-[10px] text-slate-300 font-bold mt-1 truncate max-w-[120px]">
+                    <span className="text-[10px] text-white font-bold mt-1 truncate max-w-[120px]">
                       {user?.fullName}
                     </span>
                   </div>
                 )}
-                <div className="absolute bottom-1.5 left-1.5 bg-slate-950/80 px-1.5 py-0.5 rounded text-[9px] text-white font-medium">
+                <div className="absolute bottom-1.5 left-1.5 bg-black/75 px-1.5 py-0.5 rounded text-[9px] text-white font-medium">
                   {isBengali ? 'আপনি (হোস্ট)' : 'You (Host)'}
                 </div>
               </div>
             </div>
           ) : (
             /* Single Large Live Video Feed of Real Cadre User */
-            <div className="relative bg-slate-900 border-2 border-amber-500/50 rounded-2xl overflow-hidden min-h-[420px] sm:min-h-[480px] flex items-center justify-center shadow-2xl mb-4">
+            <div className="relative bg-slate-900 border-2 border-orange-400 rounded-2xl overflow-hidden min-h-[420px] sm:min-h-[480px] flex items-center justify-center shadow-lg mb-4">
               
               {/* Real Local Camera Video element */}
               <video
@@ -284,7 +284,7 @@ export const VideoConference: React.FC = () => {
                       <img
                         src={user.profileImage}
                         alt={user.fullName || 'Cadre'}
-                        className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl object-cover border-4 border-amber-500/60 shadow-2xl"
+                        className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl object-cover border-4 border-orange-400 shadow-2xl"
                       />
                     ) : (
                       <BangaSenaLogo size={88} />
@@ -300,15 +300,15 @@ export const VideoConference: React.FC = () => {
                   <h3 className="text-white font-black text-lg sm:text-xl">
                     {user?.fullName || firebaseUser?.displayName || 'Banga Sena Cadre'}
                   </h3>
-                  <p className="text-xs text-amber-400 font-semibold mt-1">
+                  <p className="text-xs text-orange-300 font-semibold mt-1">
                     {user?.role || 'Cadre Leader'} • {user?.district || 'West Bengal'}
                   </p>
-                  <span className="text-[11px] text-slate-400 mt-2 font-mono">
+                  <span className="text-[11px] text-slate-300 mt-2 font-mono">
                     {firebaseUser?.email}
                   </span>
 
                   {hasCameraPermission === false && (
-                    <div className="mt-4 px-3 py-1.5 bg-slate-800/90 border border-slate-700 rounded-xl text-xs text-slate-300 max-w-sm">
+                    <div className="mt-4 px-3 py-1.5 bg-slate-800/90 border border-slate-700 rounded-xl text-xs text-slate-200 max-w-sm">
                       {isBengali 
                         ? 'ক্যামেরা চালু করতে ব্রাউজারে অনুমতি প্রদান করুন, অথবা অডিও ব্যবহার করুন।' 
                         : 'Camera access is currently muted or not allowed. Audio relay remains active.'}
@@ -318,41 +318,41 @@ export const VideoConference: React.FC = () => {
               )}
 
               {/* Status Overlay */}
-              <div className="absolute top-4 left-4 flex items-center gap-2.5 bg-slate-950/80 backdrop-blur px-3 py-1.5 rounded-xl text-xs text-white border border-slate-800">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <div className="absolute top-4 left-4 flex items-center gap-2.5 bg-white/90 backdrop-blur px-3 py-1.5 rounded-xl text-xs text-slate-900 border border-orange-200 shadow-sm">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
                 <span className="font-bold">{user?.fullName || 'Active Cadre'} ({isBengali ? 'আপনি' : 'You'})</span>
-                <span className="text-[11px] text-amber-400 font-mono">[{user?.district || 'Bengal'}]</span>
+                <span className="text-[11px] text-orange-600 font-mono font-bold">[{user?.district || 'Bengal'}]</span>
               </div>
 
               {/* Audio Muted Indicator Badge */}
               {isAudioMuted && (
-                <div className="absolute top-4 right-4 bg-red-600/90 text-white px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 shadow-lg">
+                <div className="absolute top-4 right-4 bg-red-600 text-white px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 shadow-lg">
                   <MicOff className="w-3.5 h-3.5" />
                   <span>{isBengali ? 'মাইক বন্ধ' : 'Muted'}</span>
                 </div>
               )}
 
               {/* Bottom Information Bar */}
-              <div className="absolute bottom-4 left-4 bg-slate-950/85 backdrop-blur px-3 py-1.5 rounded-xl text-[11px] text-slate-300 border border-slate-800 flex items-center gap-2">
-                <UserCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur px-3 py-1.5 rounded-xl text-[11px] text-slate-800 border border-orange-200 shadow-sm flex items-center gap-2 font-medium">
+                <UserCheck className="w-3.5 h-3.5 text-emerald-600" />
                 <span>{isBengali ? 'হোস্ট ক্যাডার চ্যানেল প্রস্তুত' : 'Host Session Connected'}</span>
               </div>
             </div>
           )}
 
           {/* Real Conference Controls Bar */}
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="bg-orange-50/60 border border-orange-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
             
             {/* Left: Meeting details */}
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
+              <div className="w-8 h-8 rounded-xl bg-orange-100 border border-orange-300 flex items-center justify-center text-orange-600">
                 <Users className="w-4 h-4" />
               </div>
               <div>
-                <span className="text-xs font-bold text-white block">
+                <span className="text-xs font-bold text-slate-900 block">
                   {isBengali ? 'সুরক্ষিত ভিডিও ব্রিফিং রুম' : 'Encrypted Video Briefing'}
                 </span>
-                <span className="text-[11px] text-slate-400 block font-mono">
+                <span className="text-[11px] text-slate-500 block font-mono">
                   {isBengali ? 'আইডি: ' : 'Room Code: '}{ROOM_ID}
                 </span>
               </div>
@@ -364,10 +364,10 @@ export const VideoConference: React.FC = () => {
               <button
                 type="button"
                 onClick={toggleAudio}
-                className={`p-3 rounded-2xl font-bold transition-all flex items-center justify-center shadow-lg ${
+                className={`p-3 rounded-2xl font-bold transition-all flex items-center justify-center shadow-xs ${
                   isAudioMuted
                     ? 'bg-red-600 hover:bg-red-500 text-white shadow-red-600/25'
-                    : 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-700'
+                    : 'bg-white hover:bg-orange-100 text-slate-800 border border-orange-200'
                 }`}
                 title={isAudioMuted ? 'Unmute Microphone' : 'Mute Microphone'}
               >
@@ -378,10 +378,10 @@ export const VideoConference: React.FC = () => {
               <button
                 type="button"
                 onClick={toggleVideo}
-                className={`p-3 rounded-2xl font-bold transition-all flex items-center justify-center shadow-lg ${
+                className={`p-3 rounded-2xl font-bold transition-all flex items-center justify-center shadow-xs ${
                   isVideoOff
                     ? 'bg-red-600 hover:bg-red-500 text-white shadow-red-600/25'
-                    : 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-700'
+                    : 'bg-white hover:bg-orange-100 text-slate-800 border border-orange-200'
                 }`}
                 title={isVideoOff ? 'Turn Video On' : 'Turn Video Off'}
               >
@@ -392,10 +392,10 @@ export const VideoConference: React.FC = () => {
               <button
                 type="button"
                 onClick={toggleScreenShare}
-                className={`p-3 rounded-2xl font-bold transition-all flex items-center justify-center shadow-lg ${
+                className={`p-3 rounded-2xl font-bold transition-all flex items-center justify-center shadow-xs ${
                   isScreenSharing
-                    ? 'bg-amber-500 text-slate-950 font-black shadow-amber-500/25'
-                    : 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-700'
+                    ? 'bg-orange-500 text-white font-bold shadow-orange-500/25'
+                    : 'bg-white hover:bg-orange-100 text-slate-800 border border-orange-200'
                 }`}
                 title={isScreenSharing ? 'Stop Presenting' : 'Share Screen'}
               >
@@ -406,7 +406,7 @@ export const VideoConference: React.FC = () => {
               <button
                 type="button"
                 onClick={handleEndCall}
-                className="p-3 bg-red-600 hover:bg-red-700 text-white rounded-2xl font-bold transition-all flex items-center justify-center shadow-lg shadow-red-600/30"
+                className="p-3 bg-red-600 hover:bg-red-700 text-white rounded-2xl font-bold transition-all flex items-center justify-center shadow-xs shadow-red-600/30"
                 title="Disconnect from Briefing"
               >
                 <PhoneOff className="w-5 h-5" />
@@ -418,7 +418,7 @@ export const VideoConference: React.FC = () => {
               <button
                 type="button"
                 onClick={handleCopyInviteLink}
-                className="px-3.5 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 shadow-md shadow-amber-500/20"
+                className="px-3.5 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-xs"
               >
                 <Share2 className="w-3.5 h-3.5" />
                 <span>{isBengali ? 'ক্যাডারদের আমন্ত্রণ জানান' : 'Invite Cadres'}</span>
@@ -428,14 +428,14 @@ export const VideoConference: React.FC = () => {
         </div>
       ) : (
         /* Rejoin Call View when disconnected */
-        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-12 text-center shadow-2xl max-w-lg mx-auto my-8">
+        <div className="bg-white border border-orange-100 rounded-3xl p-12 text-center shadow-sm max-w-lg mx-auto my-8">
           <div className="inline-flex justify-center mb-4">
             <BangaSenaLogo size={64} />
           </div>
-          <h3 className="text-xl font-black text-white">
+          <h3 className="text-xl font-black text-slate-900">
             {isBengali ? 'আপনি কল থেকে সংযোগ বিচ্ছিন্ন করেছেন' : 'You Left the Briefing Room'}
           </h3>
-          <p className="text-xs text-slate-400 mt-2 max-w-sm mx-auto">
+          <p className="text-xs text-slate-500 mt-2 max-w-sm mx-auto font-medium">
             {isBengali 
               ? 'পশ্চিমবঙ্গ নির্বাচনী রণকৌশল ব্রিফিংয়ে যেকোনো সময় পুনরায় যুক্ত হতে নিচের বোতামে ক্লিক করুন।' 
               : 'Rejoin the West Bengal strategic conference anytime or share the invite link with your assembly observers.'}
@@ -445,7 +445,7 @@ export const VideoConference: React.FC = () => {
             <button
               type="button"
               onClick={handleRejoinCall}
-              className="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black px-6 py-3 rounded-2xl text-xs transition-all flex items-center gap-2 shadow-lg shadow-amber-500/25"
+              className="bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-2xl text-xs transition-all flex items-center gap-2 shadow-xs"
             >
               <PhoneCall className="w-4 h-4" />
               <span>{isBengali ? 'পুনরায় ব্রিফিংয়ে যুক্ত হন' : 'Rejoin Strategic Call'}</span>
