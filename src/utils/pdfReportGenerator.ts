@@ -288,12 +288,12 @@ export function generateConstituencyPDF(constituency: Constituency, isBengali: b
   y += 29;
 
   // ==========================================
-  // 5. SECTION: 2026 BANGA SENA FORECAST & TARGET SCENARIO
+  // 5. SECTION: FICTIONAL 2026 BANGA SENA SIMULATION
   // ==========================================
   doc.setFillColor(darkNavy[0], darkNavy[1], darkNavy[2]);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9.5);
-  doc.text('3. BANGA SENA 2026 FORECAST & STRATEGIC HIGHLIGHTS', margin, y);
+  doc.text('3. FICTIONAL 2026 BANGA SENA SIMULATION & READINESS', margin, y);
   y += 3;
 
   doc.setFillColor(254, 243, 199); // warm amber banner
@@ -349,7 +349,7 @@ export function generateConstituencyPDF(constituency: Constituency, isBengali: b
   doc.setTextColor(darkNavy[0], darkNavy[1], darkNavy[2]);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8);
-  doc.text(`Projected 2026 Banga Sena Voteshare: ${projectedVoteshare}% | Win Probability: ${winProbability}%`, margin + 6, y + 22);
+  doc.text(`Fictional projected 2026 Banga Sena voteshare: ${projectedVoteshare}% | Fictional chamber chance: ${winProbability}%`, margin + 6, y + 22);
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(7);
@@ -446,7 +446,7 @@ export function generateConstituencyPDF(constituency: Constituency, isBengali: b
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(6.5);
   doc.text('CONFIDENTIAL - FOR INTERNAL BANGA SENA LEADERSHIP & FIELD OBSERVERS ONLY.', margin, pageHeight - 10);
-  doc.text('Data source: ECI Historical Records, 2024 General Election Leads & Banga Sena Ground Cadre Surveys.', margin, pageHeight - 6.5);
+  doc.text('Sources: Published ECI historical records and clearly labelled fictional scenario inputs. Verify primary sources before reuse.', margin, pageHeight - 6.5);
   doc.text(`Page 1 of 1 | ${constituency.name} AC Report`, margin + contentWidth, pageHeight - 10, { align: 'right' });
 
   // Save the generated PDF

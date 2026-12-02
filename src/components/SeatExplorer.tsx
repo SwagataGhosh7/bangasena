@@ -431,12 +431,12 @@ export const SeatExplorer: React.FC<SeatExplorerProps> = ({ initialDistrict }) =
               </div>
             </div>
 
-            {/* 2026 Forecast & Ground Readiness Highlights */}
+            {/* 2026 fictional simulation and sample readiness highlights */}
             <div className="mt-5 p-4 rounded-xl bg-orange-50/70 border border-orange-200/80">
               <div className="flex items-center justify-between mb-2.5">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-orange-700 flex items-center gap-1.5">
                   <TrendingUp className="w-3.5 h-3.5" />
-                  <span>{isBengali ? '২০২৬ বঙ্গ সেনা পূর্বাভাস ও ফিল্ড গ্রাউন্ড স্কোর' : '2026 Banga Sena Forecast & Readiness'}</span>
+                  <span>{isBengali ? '২০২৬ বঙ্গ সেনা কল্পিত সিমুলেশন ও প্রস্তুতি' : '2026 Banga Sena Fictional Simulation & Readiness'}</span>
                 </h4>
                 <span className="text-xs font-mono font-bold bg-orange-500 text-white px-2 py-0.5 rounded-lg shadow-2xs">
                   {activeConstituency.candidateScore.overallRating}/100 Rating

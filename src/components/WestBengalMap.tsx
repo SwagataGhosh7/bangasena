@@ -816,6 +816,10 @@ export const WestBengalMap: React.FC<WestBengalMapProps> = ({
             </button>
           </div>
 
+          <p className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[10px] text-slate-500">
+            Schematic district view for civic simulation only. Boundary accuracy and source provenance require independent licence verification; no commercial map imagery is used.
+          </p>
+
         </div>
 
       </div>

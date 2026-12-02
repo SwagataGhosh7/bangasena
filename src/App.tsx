@@ -9,10 +9,16 @@ import { VideoConference } from './components/VideoConference';
 import { ProfileModal } from './components/ProfileModal';
 import { FirebaseAuthGate } from './components/FirebaseAuthGate';
 import { BangaSenaLogo } from './components/BangaSenaLogo';
+import { DisclaimerBanner } from './components/DisclaimerBanner';
+import { NewsStudio } from './components/NewsStudio';
+import { GovernmentStudio } from './components/GovernmentStudio';
+import { LegalHub } from './components/LegalHub';
+import { AssetLicenceManager } from './components/AssetLicenceManager';
 
 const MainAppContent: React.FC = () => {
   const { isBengali } = useLanguage();
-  const { firebaseUser, isLoadingAuth } = useAuth();
+  const { firebaseUser, isLoadingAuth, user } = useAuth();
+  const userRoleCanManageAssets = () => user?.role === 'Administrator';
 
   const [activeTab, setActiveTab] = useState<string>('dashboard');
   const [selectedDistrictFilter, setSelectedDistrictFilter] = useState<string>('All');
@@ -59,6 +65,7 @@ const MainAppContent: React.FC = () => {
 
       {/* Main Container */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <DisclaimerBanner />
         
         {/* Render Tab Content */}
         {activeTab === 'dashboard' && (
@@ -79,6 +86,11 @@ const MainAppContent: React.FC = () => {
         {activeTab === 'video' && (
           <VideoConference />
         )}
+
+        {activeTab === 'government' && <GovernmentStudio />}
+        {activeTab === 'news' && <NewsStudio />}
+        {activeTab === 'legal' && <LegalHub />}
+        {activeTab === 'assets' && userRoleCanManageAssets() && <AssetLicenceManager />}
 
       </main>
 
@@ -106,7 +118,7 @@ const MainAppContent: React.FC = () => {
           <div className="flex items-center gap-3 text-slate-500">
             <span className="flex items-center gap-1.5 font-medium bg-orange-50 px-2.5 py-1 rounded-full border border-orange-100 text-orange-700">
               <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-              294 VS & 42 LS Active
+              294 Assembly / 42 WB / 543 India
             </span>
           </div>
         </div>

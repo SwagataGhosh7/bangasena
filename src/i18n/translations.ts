@@ -30,7 +30,7 @@ export const translations = {
     // Elections
     election2021Title: "2021 Vidhan Sabha Election Analysis",
     election2024Title: "2024 Lok Sabha Assembly Segments",
-    forecast2026Title: "2026 Dynamic Trend & Seat Projection Engine",
+    forecast2026Title: "2026 Fictional Trend & Seat Simulation Engine",
     
     // Swing tool
     swingLabel: "Banga Sena Projected Swing Modifier",

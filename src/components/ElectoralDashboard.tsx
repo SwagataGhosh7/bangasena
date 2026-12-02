@@ -111,7 +111,7 @@ export const ElectoralDashboard: React.FC<ElectoralDashboardProps> = ({
             <div>
               <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold mb-2">
                 <Zap className="w-3.5 h-3.5 text-orange-600" />
-                <span>{isBengali ? '২০২৬ রাজ্য নির্বাচন রণকৌশল ড্যাশবোর্ড' : '2026 State Election Strategy Intelligence'}</span>
+                <span>{isBengali ? '২০২৬ কল্পিত নির্বাচন সিমুলেশন ড্যাশবোর্ড' : '2026 Fictional Election Simulation Dashboard'}</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                 {t('dashboardTitle')}

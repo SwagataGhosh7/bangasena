@@ -104,7 +104,7 @@ export const FirebaseAuthModal: React.FC = () => {
         <p className="text-slate-400 text-xs mt-2 mb-4">
           {isBengali 
             ? 'লাইভ চ্যাট, জেলা ও বুথ স্তরীয় নির্বাচনী ডাটাবেস ব্যবহারের জন্য আপনার রিয়েল অ্যাকাউন্ট তৈরি করুন বা প্রবেশ করুন।' 
-            : 'Authenticate securely using Google or Firebase email credentials to participate in West Bengal 2026 ground action.'}
+            : 'Authenticate securely using Google or Firebase email credentials to participate in West Bengal 2026 civic simulations.'}
         </p>
 
         {/* Tab switch between Login & Signup */}

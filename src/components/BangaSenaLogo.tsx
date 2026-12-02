@@ -22,7 +22,7 @@ export const BangaSenaLogo: React.FC<BangaSenaLogoProps> = ({
     >
       <img
         src="/banga-sena-logo.svg"
-        alt="Banga Sena (বঙ্গ সেনা) Official Tiger Emblem"
+        alt="Banga Sena original civic-simulation emblem"
         className={`object-contain transition-transform duration-300 hover:scale-105 ${className}`}
         style={size ? { width: '100%', height: '100%' } : undefined}
       />

@@ -1,4 +1,4 @@
-export type RoleType = 'Citizen' | 'Candidate' | 'Volunteer' | 'Party Lead';
+export type RoleType = 'Citizen' | 'Candidate' | 'Volunteer' | 'Party Lead' | 'Administrator';
 
 export type RegionType = 
   | 'North Bengal' 

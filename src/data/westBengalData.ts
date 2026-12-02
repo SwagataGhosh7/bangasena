@@ -36,6 +36,18 @@ export const LOK_SABHA_CONSTITUENCIES = [
   'Mathurapur', 'Diamond Harbour', 'Jadavpur', 'Kolkata Dakshin', 'Kolkata Uttar'
 ];
 
+// Coverage registers are intentionally factual in scope, not inferred electoral data.
+export const NATIONAL_COVERAGE = {
+  lokSabhaConstituencies: 543,
+  westBengalLokSabhaConstituencies: 42,
+  westBengalAssemblyConstituencies: 294,
+} as const;
+
+export const ASSEMBLY_CONSTITUENCY_CODES = Array.from(
+  { length: NATIONAL_COVERAGE.westBengalAssemblyConstituencies },
+  (_, index) => index + 1,
+);
+
 export const REGIONS_LIST: RegionType[] = [
   'North Bengal',
   'Delta & Central',

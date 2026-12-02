@@ -11,7 +11,10 @@ import {
   ShieldCheck, 
   Languages, 
   Radio,
-  LogOut
+  LogOut,
+  Newspaper,
+  Landmark,
+  Scale
 } from 'lucide-react';
 import { RoleType } from '../types';
 
@@ -38,6 +41,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const getRoleBadgeColor = (role?: RoleType) => {
     switch (role) {
+      case 'Administrator':
+        return 'bg-red-50 text-red-700 border-red-200';
       case 'Party Lead':
         return 'bg-orange-50 text-orange-700 border-orange-200';
       case 'Candidate':
@@ -52,9 +57,15 @@ export const Navbar: React.FC<NavbarProps> = ({
   const navItems = [
     { id: 'dashboard', label: t('navDashboard'), icon: BarChart3 },
     { id: 'seats', label: t('navSeats'), icon: MapPin },
+    { id: 'government', label: isBengali ? 'সরকার গঠন' : 'Government', icon: Landmark },
+    { id: 'news', label: isBengali ? 'সংবাদ স্টুডিও' : 'News Studio', icon: Newspaper },
     { id: 'chat', label: t('navChat'), icon: MessageSquare, badge: unreadCount > 0 ? unreadCount : undefined },
     { id: 'video', label: t('navVideo'), icon: Video },
+    { id: 'legal', label: isBengali ? 'আইন ও উৎস' : 'Legal & Sources', icon: Scale },
   ];
+  const accessibleNavItems = user?.role === 'Administrator'
+    ? [...navItems, { id: 'assets', label: isBengali ? 'সম্পদ লাইসেন্স' : 'Asset Licenses', icon: ShieldCheck }]
+    : navItems;
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-orange-100 shadow-sm">
@@ -114,7 +125,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Navigation Links */}
           <nav className="hidden lg:flex items-center gap-1.5">
-            {navItems.map((item) => {
+            {accessibleNavItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
               return (
@@ -225,7 +236,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile Sub Navigation Bar */}
         <div className="lg:hidden flex items-center justify-between overflow-x-auto py-2 border-t border-orange-100 gap-2 no-scrollbar">
-          {navItems.map((item) => {
+          {accessibleNavItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
             return (
